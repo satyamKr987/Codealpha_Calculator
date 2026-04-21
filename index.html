@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="calculator" aria-label="Calculator">
+      <header class="calc-header">
+        <h1>Calculator</h1>
+        <p>Elegant, fast, and keyboard-friendly</p>
+      </header>
+
+      <div class="display" role="status" aria-live="polite">
+        <div id="history" class="history"></div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <div class="keys" aria-label="Calculator keys">
+        <button data-action="clear" class="key key-function">C</button>
+        <button data-action="delete" class="key key-function">DEL</button>
+        <button data-value="%" class="key key-function">%</button>
+        <button data-value="/" class="key key-operator">÷</button>
+
+        <button data-value="7" class="key">7</button>
+        <button data-value="8" class="key">8</button>
+        <button data-value="9" class="key">9</button>
+        <button data-value="*" class="key key-operator">×</button>
+
+        <button data-value="4" class="key">4</button>
+        <button data-value="5" class="key">5</button>
+        <button data-value="6" class="key">6</button>
+        <button data-value="-" class="key key-operator">−</button>
+
+        <button data-value="1" class="key">1</button>
+        <button data-value="2" class="key">2</button>
+        <button data-value="3" class="key">3</button>
+        <button data-value="+" class="key key-operator">+</button>
+
+        <button data-value="0" class="key key-zero">0</button>
+        <button data-value="." class="key">.</button>
+        <button data-action="equals" class="key key-equals">=</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #111827;
+  --panel: #0b1220cc;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --btn: #1f2937;
+  --btn-hover: #374151;
+  --operator: #334155;
+  --equals: #2563eb;
+  --equals-hover: #1d4ed8;
+  --ring: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1e293b, #020617 65%);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.calculator {
+  width: min(100%, 380px);
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px #00000066, inset 0 1px 0 #ffffff1a;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.calc-header {
+  padding: 18px 20px 8px;
+}
+
+.calc-header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.calc-header p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.display {
+  margin: 8px 16px 16px;
+  background: #0b1220;
+  border: 1px solid #243041;
+  border-radius: 16px;
+  min-height: 92px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.history {
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 0.94rem;
+  text-align: right;
+  word-break: break-all;
+}
+
+.result {
+  font-size: clamp(1.5rem, 2.2vw + 1rem, 2rem);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+
+.keys {
+  padding: 0 16px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key {
+  border: 0;
+  border-radius: 14px;
+  min-height: 58px;
+  background: var(--btn);
+  color: var(--text);
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.key:hover {
+  background: var(--btn-hover);
+}
+
+.key:active,
+.key.is-active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: 0 0 0 2px #ffffff1a inset;
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.key-function {
+  background: #243041;
+}
+
+.key-function:hover {
+  background: #334155;
+}
+
+.key-operator {
+  background: var(--operator);
+}
+
+.key-operator:hover {
+  background: #475569;
+}
+
+.key-equals {
+  background: var(--equals);
+}
+
+.key-equals:hover {
+  background: var(--equals-hover);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 420px) {
+  .calculator {
+    border-radius: 18px;
+  }
+
+  .key {
+    min-height: 54px;
+  }
+}
